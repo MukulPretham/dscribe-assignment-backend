@@ -47,8 +47,13 @@ func main() {
 		frontendOrigin = "http://localhost:5173"
 	}
 
+	port := strings.TrimSpace(os.Getenv("PORT"))
+	if port == "" {
+		port = "8080"
+	}
+
 	router := newRouter(db, frontendOrigin, admissionLocation)
-	if err := router.Run(":8080"); err != nil {
+	if err := router.Run(":" + port); err != nil {
 		log.Fatalf("start Gin server: %v", err)
 	}
 }
